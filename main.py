@@ -7,7 +7,7 @@ import os
 from dotenv import load_dotenv
 from src.config import get_spark_session
 from src.extract import fetch_stock_data, json_to_spark
-
+#---------------------------------------------
 load_dotenv()
 
 print("API KEY:", os.getenv("ALPHA_VANTAGE_API_KEY"))
@@ -25,7 +25,12 @@ def main():
 
     df_raw.show(5)
 
+    df_raw.write \
+    .mode("overwrite") \
+    .parquet("data/bronze/petr4")
+
     spark.stop()
 
+#---------------------------------------------
 if __name__ == "__main__":
     main()
